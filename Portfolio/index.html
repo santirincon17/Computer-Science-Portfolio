@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santiago RIncón | 12th Grade Portfolio</title>
+    <meta name="description"
+        content="Portfolio of El Bro Santiago RIncón, featuring Python exercises and high-tech web design.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <canvas id="particle-canvas"></canvas>
+
+    <header>
+        <nav class="glass">
+            <div class="logo">SR<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#exercises">Exercises</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero / Profile Section -->
+        <section id="profile" class="hero">
+            <div class="profile-container glass">
+                <div class="profile-image-wrapper">
+                    <img src="profile_photo.jpeg" alt="Santiago Rincón" id="display-photo">
+                    <div class="image-overlay">
+                        <label for="upload-photo" class="edit-btn">Change Photo</label>
+                        <input type="file" id="upload-photo" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="editable-field">
+                        <h1 id="display-name" contenteditable="true">El Bro Santiago RIncón</h1>
+                    </div>
+                    <div class="editable-field">
+                        <p class="grade-text">Grade: <span id="display-grade" contenteditable="true">12th Grade</span>
+                        </p>
+                    </div>
+                    <p class="bio">Future Software Engineer & Python Enthusiast. Exploring the beauty of logic and
+                        sequences.</p>
+                    <div class="status-badge">Available for Projects</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="exercises">
+            <h2 class="section-title">My <span>Python</span> Exercises</h2>
+            <div class="exercise-grid">
+                <!-- Fibonacci Card -->
+                <div class="exercise-card glass" id="card-fibonacci">
+                    <div class="card-icon">0, 1, 1, 2...</div>
+                    <h3>Fibonacci Generator</h3>
+                    <p>Generate sequences and explore the golden ratio of mathematics through code.</p>
+                    <button class="btn-primary open-sim" data-target="fibonacci-sim">Open Simulation</button>
+                </div>
+
+                <!-- Placeholder Cards -->
+                <div class="exercise-card glass placeholder">
+                    <div class="card-icon">??</div>
+                    <h3>Prime Finder</h3>
+                    <p>Coming soon: Logic to identify prime numbers efficiently.</p>
+                    <button class="btn-secondary" disabled>Locked</button>
+                </div>
+                <div class="exercise-card glass placeholder">
+                    <div class="card-icon">++</div>
+                    <h3>Data Visualizer</h3>
+                    <p>Coming soon: Visualizing arrays and algorithms.</p>
+                    <button class="btn-secondary" disabled>Locked</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation Overlay/Modal -->
+        <div id="simulation-overlay" class="overlay hidden">
+            <div class="sim-container glass">
+                <button class="close-btn">&times;</button>
+                <div class="sim-header">
+                    <h2>Fibonacci Sequence Generator</h2>
+                </div>
+                <div class="sim-layout">
+                    <div class="sim-control">
+                        <div class="input-group">
+                            <label for="fib-input">Enter number of terms (n):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="fib-input" min="1" max="100" value="5">
+                                <button id="run-fib" class="btn-accent">Run</button>
+                            </div>
+                        </div>
+                        <div id="fib-output" class="output-area">
+                            <p class="placeholder-text">Output will appear here...</p>
+                        </div>
+                    </div>
+                    <div class="sim-code">
+                        <div class="code-header">
+                            <span>main.py</span>
+                            <span class="lang-tag">Python</span>
+                        </div>
+                        <pre><code class="python-snippet">def print_first_n_fibonacci(n):
+    if n <= 0:
+        print("Na bro flasheaste confianza")
+        return
+
+    sequence = []
+    a, b = 0, 1
+    for _ in range(n):
+        sequence.append(str(a))
+        a, b = b, a + b
+    
+    print(f"Dale bro, aquí tienes los primeros {n} números:")
+    print(", ".join(sequence))</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass">
+        <p>&copy; 2024 Santiago RIncón. Built with passion and Python.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
